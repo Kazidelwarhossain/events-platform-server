@@ -1,0 +1,30 @@
+### সব ইভেন্ট দেখা
+GET http://localhost:8000/events
+
+### নতুন ইভেন্ট তৈরি
+POST http://localhost:8000/events
+Content-Type: application/json
+
+{
+  "title": "Winter Clothes Distribution",
+  "description": "Distributing warm clothes to the needy",
+  "eventType": "Donation",
+  "thumbnail": "https://i.ibb.co/example.jpg",
+  "location": "Konabari, Gazipur",
+  "eventDate": "2026-12-20",
+  "creatorEmail": "test@mail.com"
+}
+
+### পুরনো তারিখ (400 এরর আসা উচিত)
+POST http://localhost:8000/events
+Content-Type: application/json
+
+{
+  "title": "Old Event",
+  "description": "test",
+  "eventType": "Donation",
+  "thumbnail": "https://i.ibb.co/example.jpg",
+  "location": "Gazipur",
+  "eventDate": "2025-01-01",
+  "creatorEmail": "test@mail.com"
+}
